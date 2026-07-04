@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你的长谷部 - Different Hasebes Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F7F5F2;
+            --text: #2D2A26;
+            --accent: #7A2F2F;
+            --ink: #1a1815;
+            --gold: #8B7355;
+            --grey-light: #e8e5e0;
+            --grey-mid: #c4bfb8;
+            --shadow: rgba(45, 42, 38, 0.06);
+            --paper: #faf8f5;
+            --card-bg: #fefdfb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'Songti SC', 'SimSun', serif;
+            line-height: 1.8;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(ellipse at 50% 10%, rgba(139, 115, 85, 0.03) 0%, transparent 70%),
+                radial-gradient(ellipse at 30% 60%, rgba(122, 47, 47, 0.02) 0%, transparent 60%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            padding: 40px 24px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        /* Typography */
+        .en-font {
+            font-family: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+            letter-spacing: 0.04em;
+        }
+        .num-font {
+            font-family: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        /* Page / Screen */
+        .screen {
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeInUp 0.6s ease-out both;
+            padding: 20px 0;
+        }
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes subtleSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @keyframes radarReveal {
+            from {
+                opacity: 0;
+                clip-path: circle(0% at 50% 50%);
+            }
+            to {
+                opacity: 1;
+                clip-path: circle(50% at 50% 50%);
+            }
+        }
+        @keyframes barGrow {
+            from {
+                width: 0%;
+            }
+        }
+
+        /* Opening Page */
+        .opening-title {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: var(--ink);
+            text-align: center;
+            margin-bottom: 4px;
+            letter-spacing: 0.06em;
+        }
+        .opening-subtitle {
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: 0.08em;
+        }
+        .opening-body {
+            font-size: 0.95rem;
+            color: var(--text);
+            text-align: center;
+            line-height: 2.2;
+            margin-bottom: 48px;
+            max-width: 460px;
+        }
+        .opening-body p {
+            margin-bottom: 16px;
+        }
+        .opening-body .highlight-line {
+            font-weight: 500;
+            color: var(--ink);
+            font-size: 1rem;
+            margin-top: 20px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 16px 44px;
+            font-size: 1rem;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 500;
+            color: var(--bg);
+            background: var(--accent);
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            letter-spacing: 0.05em;
+            transition: all 0.35s ease;
+            box-shadow: 0 2px 8px rgba(122, 47, 47, 0.15);
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+        .btn:hover {
+            box-shadow: 0 3px 14px rgba(122, 47, 47, 0.22);
+            transform: translateY(-1px);
+        }
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 4px rgba(122, 47, 47, 0.2);
+            transition: all 0.1s ease;
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 1.5px solid var(--accent);
+            box-shadow: none;
+        }
+        .btn-secondary:hover {
+            background: rgba(122, 47, 47, 0.04);
+            box-shadow: none;
+        }
+        .btn-large {
+            padding: 18px 56px;
+            font-size: 1.1rem;
+            letter-spacing: 0.08em;
+        }
+
+        /* Progress */
+        .progress-wrap {
+            width: 100%;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .progress-label {
+            font-size: 0.8rem;
+            color: var(--grey-mid);
+            white-space: nowrap;
+            letter-spacing: 0.06em;
+            min-width: 70px;
+            text-align: right;
+        }
+        .progress-bar-outer {
+            flex: 1;
+            height: 3px;
+            background: var(--grey-light);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-bar-inner {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        /* Question Card */
+        .question-scene {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--grey-light);
+            border-radius: 4px;
+            padding: 28px 24px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px var(--shadow);
+            text-align: center;
+            line-height: 2;
+            font-size: 0.95rem;
+            color: var(--ink);
+            position: relative;
+        }
+        .question-scene::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(122, 47, 47, 0.2), transparent);
+            border-radius: 1px;
+        }
+        .question-scene .scene-text {
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+        .question-scene .scene-highlight {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* Option Cards */
+        .options-grid {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option-card {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--grey-light);
+            border-radius: 3px;
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            font-size: 0.9rem;
+            color: var(--text);
+            text-align: left;
+            line-height: 1.7;
+            box-shadow: 0 1px 2px var(--shadow);
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+            letter-spacing: 0.015em;
+        }
+        .option-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 3px 12px rgba(122, 47, 47, 0.08);
+            transform: translateY(-2px);
+            background: #fffefc;
+        }
+        .option-card:active {
+            transform: translateY(1px);
+            box-shadow: 0 0px 2px var(--shadow);
+            transition: all 0.08s ease;
+            background: #fdfbf7;
+        }
+        .option-card .option-indicator {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1.5px solid var(--grey-mid);
+            margin-right: 10px;
+            vertical-align: middle;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            position: relative;
+            top: -1px;
+        }
+        .option-card:hover .option-indicator {
+            border-color: var(--accent);
+            background: rgba(122, 47, 47, 0.04);
+        }
+
+        /* Result Page */
+        .result-header {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--ink);
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+        .result-subtitle {
+            font-size: 0.85rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 32px;
+            letter-spacing: 0.06em;
+        }
+        .result-summary {
+            font-size: 1rem;
+            color: var(--text);
+            text-align: center;
+            line-height: 2.2;
+            margin-bottom: 36px;
+            max-width: 440px;
+            font-style: italic;
+            letter-spacing: 0.02em;
+        }
+        .result-summary p {
+            margin-bottom: 10px;
+        }
+        .result-section-title {
+            font-size: 0.8rem;
+            color: var(--grey-mid);
+            text-align: center;
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        /* Radar Chart Container */
+        .radar-container {
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .radar-container canvas {
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+        }
+
+        /* Attribute Bars */
+        .attr-bars-wrap {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .attr-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .attr-bar-label {
+            width: 70px;
+            font-size: 0.78rem;
+            color: var(--text);
+            text-align: right;
+            flex-shrink: 0;
+            letter-spacing: 0.03em;
+        }
+        .attr-bar-track {
+            flex: 1;
+            height: 8px;
+            background: var(--grey-light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .attr-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 1s ease 0.3s;
+            width: 0%;
+        }
+        .attr-bar-value {
+            width: 32px;
+            font-size: 0.78rem;
+            color: var(--text);
+            text-align: left;
+            flex-shrink: 0;
+            font-weight: 500;
+        }
+
+        /* Personality Layers */
+        .personality-layers {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .personality-layer {
+            background: var(--card-bg);
+            border: 1px solid var(--grey-light);
+            border-radius: 3px;
+            padding: 20px 22px;
+            box-shadow: 0 1px 3px var(--shadow);
+            text-align: center;
+            line-height: 1.9;
+        }
+        .layer-label {
+            font-size: 0.7rem;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            margin-bottom: 4px;
+        }
+        .layer-name {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+        .layer-desc {
+            font-size: 0.85rem;
+            color: var(--text);
+            line-height: 1.9;
+        }
+
+        /* Growth Arc */
+        .growth-arc {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto 28px;
+            background: var(--card-bg);
+            border: 1px solid var(--grey-light);
+            border-radius: 3px;
+            padding: 22px 22px;
+            box-shadow: 0 1px 3px var(--shadow);
+            text-align: center;
+            line-height: 2;
+        }
+        .growth-arc .arc-title {
+            font-size: 0.75rem;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+        }
+        .growth-arc .arc-text {
+            font-size: 0.9rem;
+            color: var(--text);
+            line-height: 2;
+            font-style: italic;
+        }
+
+        /* Closing */
+        .result-closing {
+            font-size: 0.9rem;
+            color: var(--text);
+            text-align: center;
+            line-height: 2.2;
+            margin-bottom: 24px;
+            opacity: 0.8;
+            letter-spacing: 0.03em;
+        }
+
+        /* Trait tags */
+        .trait-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .trait-tag {
+            font-size: 0.75rem;
+            padding: 5px 14px;
+            border: 1px solid var(--grey-mid);
+            border-radius: 20px;
+            color: var(--text);
+            letter-spacing: 0.04em;
+            background: var(--card-bg);
+        }
+        .trait-tag.low-trait {
+            border-color: #d4c5b8;
+            color: #8b7b6b;
+            background: #fdfaf7;
+            font-style: italic;
+        }
+
+        /* Share button area */
+        .share-area {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 8px;
+            margin-bottom: 16px;
+        }
+
+        /* Restart link */
+        .restart-link {
+            font-size: 0.8rem;
+            color: var(--grey-mid);
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            letter-spacing: 0.04em;
+            transition: color 0.3s;
+            margin-top: 20px;
+            background: none;
+            border: none;
+            font-family: inherit;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .restart-link:hover {
+            color: var(--accent);
+        }
+
+        /* Hidden canvas for share */
+        .hidden-canvas-wrap {
+            position: fixed;
+            left: -9999px;
+            top: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                padding: 24px 16px 60px;
+            }
+            .opening-title {
+                font-size: 1.6rem;
+            }
+            .opening-body {
+                font-size: 0.88rem;
+                line-height: 2;
+            }
+            .question-scene {
+                padding: 22px 16px 18px;
+                font-size: 0.88rem;
+            }
+            .option-card {
+                padding: 15px 16px;
+                font-size: 0.84rem;
+            }
+            .btn-large {
+                padding: 16px 40px;
+                font-size: 1rem;
+            }
+            .result-header {
+                font-size: 1.3rem;
+            }
+            .attr-bar-label {
+                width: 56px;
+                font-size: 0.7rem;
+            }
+        }
+        .btn-back {
+    background: none;
+    border: 1px solid #c4bfb8;
+    color: #8B7355;
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: 'Noto Serif SC', serif;
+    margin-left: 8px;
+    transition: all 0.2s;
+}
+.btn-back:hover {
+    background: rgba(139,115,85,0.08);
+    border-color: #8B7355;
+}
+.btn-back:disabled {
+    opacity: 0.3;
+    pointer-events: none;
+}
+        /* 弹窗 */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(45,42,38,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s 0.35s, opacity 0.35s ease;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+.modal-overlay.active {
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0s, opacity 0.35s ease;
+}
+.modal-content {
+    background: #fcfaf7;
+    max-width: 480px;
+    width: 90%;
+    padding: 36px 30px 30px;
+    border-radius: 3px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    position: relative;
+    border: 1px solid #e8e5e0;
+    max-height: 85vh;
+    overflow-y: auto;
+    font-family: 'Noto Serif SC', serif;
+    color: #2D2A26;
+    line-height: 1.9;
+}
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: #b0a99e;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+}
+.modal-close:hover {
+    color: #7A2F2F;
+}
+.modal-obs-question {
+    font-size: 0.9rem;
+    color: #8B7355;
+    margin-bottom: 6px;
+    font-style: italic;
+    letter-spacing: 0.03em;
+}
+.modal-obs-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #1a1815;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+}
+.modal-obs-desc {
+    font-size: 0.85rem;
+    color: #2D2A26;
+    margin-bottom: 20px;
+    line-height: 2;
+}
+.modal-obs-highlow {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.modal-obs-high, .modal-obs-low {
+    flex: 1;
+    min-width: 180px;
+    background: #f7f4f0;
+    border-radius: 2px;
+    padding: 14px 16px;
+}
+.highlow-label {
+    font-size: 0.7rem;
+    color: #8B7355;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+.modal-obs-high div, .modal-obs-low div {
+    font-size: 0.82rem;
+    color: #2D2A26;
+    line-height: 1.8;
+}
+.modal-obs-quote {
+    font-size: 0.8rem;
+    color: #7A2F2F;
+    text-align: center;
+    font-style: italic;
+    padding: 12px 0 0;
+    border-top: 1px solid #e8e5e0;
+    letter-spacing: 0.03em;
+}
+/* 属性条可点击 */
+.attr-bar-row {
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 3px;
+    padding: 6px 4px;
+    margin: 0 -4px;
+}
+.attr-bar-row:hover {
+    background: rgba(122,47,47,0.03);
+}
+.extra-summary {
+    text-align: center;
+    max-width: 440px;
+    margin: 24px auto 0;
+    padding: 0 15px;
+    line-height: 2;
+    font-size: 0.9rem;
+    color: #2D2A26;
+}
+    </style>
+</head>
+<body>
+    <div class="container" id="appContainer">
+
+        <!-- Opening Screen -->
+        <div class="screen active" id="screenOpening">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 0;">
+                <h1 class="opening-title">《你的长谷部》</h1>
+                <p class="opening-subtitle en-font">Different Hasebes Project</p>
+                <div class="opening-body">
+                    <p>世界上不存在两振完全相同的压切长谷部。</p>
+                    <p>或是沉默寡言。<br>或是坦率直接。<br>或是将主命置于一切之前。<br>又或是在爱中产生了独立的自我。</p>
+                    <p class="highlight-line">那么，<br>属于你的那振长谷部，<br>又是什么样的人？</p>
+                </div>
+                <button class="btn btn-large" id="btnStart">开始记录</button>
+            </div>
+        </div>
+
+        <!-- Question Screen -->
+        <div class="screen" id="screenQuestion">
+            <div class="progress-wrap">
+                <span class="progress-label num-font" id="progressLabel">01 / 30</span>
+                <div class="progress-bar-outer">
+                    <div class="progress-bar-inner" id="progressBar" style="width:3.33%;"></div>
+                </div>
+                <button class="btn-back" id="btnBack" style="display:none;">← 上一题</button>
+            </div>
+            <div class="question-scene" id="questionScene">
+                <span class="scene-text"></span>
+            </div>
+            <div class="options-grid" id="optionsGrid"></div>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="screen" id="screenResult">
+            <h2 class="result-header">这是属于你的长谷部。</h2>
+            <p class="result-subtitle en-font">— Your Hasebe —</p>
+            <div class="result-summary" id="resultSummary"></div>
+            <div class="result-section-title">· 画像图谱 ·</div>
+            <div class="radar-container" id="radarContainer">
+                <canvas id="radarCanvas" width="340" height="340"></canvas>
+            </div>
+            <div class="attr-bars-wrap" id="attrBarsWrap"></div>
+            <div class="result-section-title">· 人格层像 ·</div>
+            <div class="personality-layers" id="personalityLayers"></div>
+            <div class="growth-arc" id="growthArc">
+                <div class="arc-title en-font">Character Arc</div>
+                <div class="arc-text" id="arcText"></div>
+            </div>
+            <div class="trait-tags" id="traitTags"></div>
+            <div class="result-closing" id="resultClosing"></div>
+            <div id="extraSummary" class="extra-summary"></div>
+            <div class="share-area">
+                <button class="btn" id="btnShare">保存画像</button>
+                <button class="btn btn-secondary" id="btnShareCopy">复制分享文字</button>
+            </div>
+            <button class="restart-link" id="btnRestart">重新记录</button>
+        </div>
+    </div>
+<!-- 观察报告弹窗 -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <div class="modal-obs-question" id="modalObsQuestion"></div>
+        <div class="modal-obs-title" id="modalObsTitle"></div>
+        <div class="modal-obs-desc" id="modalObsDesc"></div>
+        <div class="modal-obs-highlow">
+            <div class="modal-obs-high">
+                <span class="highlow-label">高分倾向</span>
+                <div id="modalObsHigh"></div>
+            </div>
+            <div class="modal-obs-low">
+                <span class="highlow-label">低分倾向</span>
+                <div id="modalObsLow"></div>
+            </div>
+        </div>
+        <div class="modal-obs-quote" id="modalObsQuote"></div>
+    </div>
+</div>
+    <!-- Hidden canvas for share image generation -->
+    <div class="hidden-canvas-wrap">
+        <canvas id="shareCanvas" width="600" height="800"></canvas>
+    </div>
+
+    <script>
+        (function() {
+            // ============ DOM Refs ============
+            const $ = (sel) => document.querySelector(sel);
+            const $$ = (sel) => document.querySelectorAll(sel);
+
+            const screenOpening = $('#screenOpening');
+            const screenQuestion = $('#screenQuestion');
+            const screenResult = $('#screenResult');
+            const progressLabel = $('#progressLabel');
+            const progressBar = $('#progressBar');
+            const questionScene = $('#questionScene');
+            const optionsGrid = $('#optionsGrid');
+            const radarCanvas = $('#radarCanvas');
+            const radarContainer = $('#radarContainer');
+            const attrBarsWrap = $('#attrBarsWrap');
+            const personalityLayers = $('#personalityLayers');
+            const arcText = $('#arcText');
+            const traitTags = $('#traitTags');
+            const resultSummary = $('#resultSummary');
+            const resultClosing = $('#resultClosing');
+            const shareCanvas = $('#shareCanvas');
+            const btnStart = $('#btnStart');
+            const btnShare = $('#btnShare');
+            const btnShareCopy = $('#btnShareCopy');
+            const btnRestart = $('#btnRestart');
+
+            // ============ State ============
+            let currentQuestionIndex = 0;
+            let answers = []; // stores {questionIndex, optionIndex, effects}
+            const TOTAL_QUESTIONS = 30;
+let answerHistory = []; // 存储已选答案的副本
+            // 8 attributes
+            const ATTR_KEYS = ['duty', 'identity', 'expression', 'attachment', 'boundary', 'empathy', 'action',
+                'responsibility'
+            ];
+            const ATTR_LABELS_ZH = {
+                duty: '主命观',
+                identity: '自我意识',
+                expression: '情绪表达',
+                attachment: '依恋模式',
+                boundary: '边界意识',
+                empathy: '共情能力',
+                action: '行动倾向',
+                responsibility: '责任承担'
+            };
+            const ATTR_PERSONALITY_NAMES = {
+                duty: '奉献',
+    identity: '同行',
+    expression: '表达',
+    attachment: '守望',
+    boundary: '克制',
+    empathy: '倾听',
+    action: '开拓',
+    responsibility: '担当'
+            };
+            const ATTR_PERSONALITY_DESCS = {
+                 duty: '他始终相信，回应主人的期待，就是自己存在的意义。他不会轻易把“想要”挂在嘴边，因为很多时候，他早已将自己的愿望与主人的愿望融为一体。面对抉择时，他几乎总会优先考虑主人，而不是自己。即使必须牺牲时间、精力，甚至未来，他也很少因此犹豫。然而，这并不意味着他没有思想。相反，他只是选择将忠诚作为人生中最坚定的信念。对他而言，主命并非束缚，而是一份心甘情愿承担的责任。只要能够回应那份信任，他便觉得一切都有意义。他不是为了命令而活，而是为了那个值得自己回应的人而活。',
+    identity: '他已经不再只是主人的刀，而是能够与主人并肩前行的人。他依然忠诚，却不会因为忠诚而失去自己。他会思考，会成长，也会拥有属于自己的兴趣、坚持与判断。当主人需要时，他会毫不犹豫站出来；当主人迷茫时，他也愿意提出不同意见。他相信，真正长久的陪伴，不是永远低着头跟随，而是在彼此尊重的基础上，一起走向未来。对他来说，成为“压切长谷部”，并不会削弱对主人的感情，反而让这份羁绊更加成熟。他希望有一天，主人会因为“长谷部”这个人，而不是因为“长谷部这振刀”选择留下他。',
+    expression: '他的情感很少停留在心里。高兴时会笑，难过时会沉默，思念时会说出口。他相信，再深厚的感情，如果永远藏在行动里，也可能因为误解而错过。因此，他愿意主动表达感谢，主动道歉，也愿意认真告诉主人：“今天能够陪在您身边，我很开心。”他并不是冲动，只是不希望任何一句重要的话，最后都变成来不及说出口的遗憾。在他的世界里，爱从来不是猜出来的，而是说出来、做出来，一起确认出来的。',
+    attachment: '陪伴，是他表达感情最自然的方式。他不一定会说很多甜蜜的话，也不会时时刻刻要求回应，但只要主人回头，他总会在那里。他珍惜每一次并肩而行、每一次共同度过的日常，因为这些平凡的瞬间，构成了他生命中最重要的部分。分离会让他感到不安，等待会让他漫长地思念，但即使如此，他仍然愿意一次又一次地站在原地，等待主人的归来。对他而言，真正重要的，从来不是轰轰烈烈，而是“以后也一起回家吧”。',
+    boundary: '他深爱主人，却从不把这份喜欢变成束缚。当主人需要空间时，他会后退一步；当主人做出自己的选择时，他会努力尊重，而不是阻止。他知道，陪伴并不意味着时时刻刻守在身边，更不是替主人决定人生。即使心里有再多担忧，他也会尽量将它们化作一句“一路小心”，而不是一句“不要离开我”。这种克制并非冷漠，而是源于深深的信任。因为他相信，真正属于彼此的人，不会因为短暂的距离而走散。',
+    empathy: '他总是比语言更早察觉情绪。主人的一句“没事”，一个停顿，甚至一个眼神，都足以让他意识到对方真正的心情。他不会急着给出答案，也不会急着安慰，而是愿意静静陪伴，等待主人愿意开口的那一刻。他明白，每个人都有无法立刻说出口的痛苦，因此，他更愿意成为一个值得依靠的人，而不是急于解决问题的人。在很多人眼里，他或许并不擅长表达，可真正与他相处的人都会知道——他一直在认真倾听。他最大的温柔，不是替主人承担一切，而是让主人知道：“无论什么时候，我都会听您说。”',
+    action: '面对未知，他很少停留在原地。当危险来临，他会率先迈出脚步；当问题出现，他更愿意尝试解决，而不是等待结果。他并不是鲁莽，而是相信行动能够创造机会。即使失败，他也宁愿因为努力过而后悔，而不是因为犹豫而遗憾。在主人眼中，他往往是那个最可靠的身影，因为只要他说出“交给我吧”，就意味着他已经做好了承担风险的准备。他的答案，永远不是停留在语言里，而是在迈出的第一步中。',
+    responsibility: '他总觉得，自己还能做得更好一点。当事情顺利时，他会把功劳归于大家；当事情失败时，他却常常第一个责怪自己。他习惯把责任扛在肩上，希望能够替主人、替同伴承担更多，即使没有人要求他这样做。这种认真让人安心，也让人心疼。因为很多时候，他真正需要学会的，不是如何承担，而是如何原谅那个已经拼尽全力的自己。他最大的敌人，从来不是外界，而是那个总觉得“还不够好”的自己。'
+            };
+            const ATTR_PERSONALITY_SHORT_DESCS = {
+    duty: '他几乎不会主动谈论自己的愿望。因为在他看来，主人的愿望，本就包含了自己的未来。',
+    identity: '他依旧忠诚。只是，他终于能够以"长谷部"的身份，站在主人身边。',
+    expression: '他很少让误会停留太久。喜欢会说。生气会说。想念也会说。他认为，沉默并不能解决问题。',
+    attachment: '他最大的愿望，就是一直陪在主人身边。无论距离多远，他的目光都会停留在那里。',
+    boundary: '他不会因为喜欢，就要求主人回应。真正的陪伴，有时候意味着适当地后退一步。',
+    empathy: '他比语言更早察觉情绪。很多时候，主人还没有开口，他已经知道该做些什么。',
+    action: '如果危险来临。他永远比别人更快一步。因为行动，是他表达爱的方式。',
+    responsibility: '他总觉得，自己还能做得更多一点。即使没有人责怪他，他也会先责怪自己。'
+};
+            // Low trait descriptions
+            const ATTR_LOW_DESCS = {
+                duty: '他并非不重视主命，只是偶尔也会犹豫，自己的判断是否同样值得被听见。',
+                identity: '他仍在寻找"自己"的路上。有时候，他会忘记，自己早已不仅仅是一把刀。',
+                expression: '他不是不会表达。只是很多话，总想留到以后再说。',
+                attachment: '他学会了独立，却也偶尔会在深夜感到一种难以名状的空落。',
+                boundary: '他并不擅长放手。即使尊重主人的决定，内心也很难真正做到释然。',
+                empathy: '他有时会读不懂空气中的细微变化。但这并不妨碍他用自己的方式去关心。',
+                action: '他更习惯先思考再行动。有时候，沉默的观察比贸然出手更需要勇气。',
+                responsibility: '他慢慢学会了，不是所有事情都需要一个人扛。偶尔依靠别人，也是一种信任。'
+            };
+const OBSERVATION_DETAILS = {
+    duty: {
+        title: "主命观",
+        question: "“主人对他而言，意味着什么？”",
+        desc: "主命观衡量的是长谷部是否将“回应主人的期待”视为自己存在的核心。高主命观的长谷部，会优先考虑主人的命令与意愿，即使这意味着压抑自己的想法；低主命观并不代表不忠诚，而是意味着他更倾向于以自己的判断，与主人共同面对问题。",
+        high: "将主命视为最高原则。很少主动违抗主人。容易把自己的愿望放在最后。",
+        low: "会主动表达不同意见。相信真正的忠诚也包含思考与判断。更倾向于与主人并肩，而非单方面服从。",
+        quote: "“如果这是主人的希望。” "
+    },
+    identity: {
+        title: "自我意识",
+        question: "“他是否已经成为了‘长谷部’，而不仅仅是一振刀？”",
+        desc: "自我意识代表的是长谷部对“自己”的认知，而不是是否忠诚。高自我意识意味着他拥有清晰的价值观、兴趣与人生方向；低自我意识则意味着他的世界更多围绕主人展开。",
+        high: "有属于自己的目标。会主动成长与改变。愿意承担属于自己的选择。",
+        low: "很少思考自己的未来。容易将人生意义建立在主人身上。“主人需要我”就是最大的满足。",
+        quote: "“我想，我确实改变了。”"
+    },
+    expression: {
+        title: "情绪表达",
+        question: "“他会不会把心里的话说出来？”",
+        desc: "情绪表达反映的是长谷部面对感情时的表达方式，而不是情感的深浅。有的人沉默，却爱得深刻；有的人坦率，也同样真诚。",
+        high: "主动表达感谢、喜欢与担忧。遇到误会愿意沟通。喜怒哀乐较容易被看出来。",
+        low: "更习惯用行动代替语言。很多情绪藏在心里。常常等到最后才说出口。",
+        quote: "“能够帮上您，我很高兴。”"
+    },
+    attachment: {
+        title: "依恋模式",
+        question: "“主人在他的生命中，占据了怎样的位置？”",
+        desc: "依恋模式并不是占有欲，而是情感上的依赖程度。高依恋意味着主人是他最重要的情感寄托；低依恋则意味着即使深爱，也能够保持独立与克制。",
+        high: "希望一直陪伴主人。分离会带来明显的不安。主人是情感的中心。",
+        low: "即使分别，也相信彼此的羁绊不会消失。更容易把陪伴看作一种选择，而非必须。感情稳定而成熟。",
+        quote: "“能够遇见主人。已经足够幸福了。”"
+    },
+    boundary: {
+        title: "边界意识",
+        question: "“面对喜欢的人，他会靠近，还是学会后退？”",
+        desc: "边界意识衡量的是长谷部是否尊重主人的意愿、空间与选择。它不是冷淡，而是一种克制。",
+        high: "尊重主人的决定。不会因为自己的情感而强求回应。相信信任比占有更重要。",
+        low: "很难放任主人独自承担危险。会主动介入自己认为重要的事情。有时会因为担心而越过界限。",
+        quote: "“喜欢并不意味着拥有。” "
+    },
+    action: {
+        title: "行动倾向",
+        question: "“面对问题，他会先思考，还是先行动？”",
+        desc: "行动倾向代表长谷部处理事情的第一反应。高分意味着更倾向主动解决问题；低分则更习惯观察、等待与思考。",
+        high: "遇事立即行动。不喜欢被动等待。倾向自己承担风险。",
+        low: "更愿意分析情况。重视沟通与计划。不轻易做出决定。",
+        quote: "“恕我失礼，现在我不能留下您一个人。”"
+    },
+    empathy: {
+        title: "共情能力",
+        question: "“他真正理解主人的心吗？”",
+        desc: "共情能力并不是温柔，而是理解他人情绪的能力。高共情的长谷部，往往能察觉主人没有说出口的话；低共情则更容易按照自己的理解去行动。",
+        high: "擅长察觉情绪变化。会询问主人真正需要什么。重视倾听。",
+        low: "更相信行动胜过语言。容易按照自己的方式保护主人。有时会忽略隐藏的情绪。",
+        quote: "“您今天累吗？”"
+    },
+    responsibility: {
+        title: "责任承担",
+        question: "“面对失败时，他会先责怪谁？”",
+        desc: "责任承担反映的是长谷部面对错误、冲突与失去时的归因方式。高分意味着他容易将责任归于自己；低分则意味着他能够更客观地看待事情。",
+        high: "容易自责。希望自己能够做得更多。不愿把责任推给别人。",
+        low: "能接受事情并非都由自己决定。更容易放下过去。不会过度苛责自己。",
+        quote: "“是我哪里做错了吗？”"
+    }
+};
+            // ============ Question Data ============
+            // Each question: { scene (HTML string), options: [{ text, effects: {attrKey: delta} }] }
+            const questions = [
+                // Q1 - 日常
+                {
+                    scene: '审神者今天忙了一整天，只来得及对长谷部说一句：<br><span class="scene-highlight">"今天辛苦了。"</span><br>长谷部会……',
+                    options: [
+                        { text: '"能得到您的一句话，已经足够了。"微微低头，继续完成今天剩下的工作。',
+                            effects: { duty: 2, expression: -1, responsibility: 1 } },
+                        { text: '停顿一下，然后认真回答："……谢谢您。"虽然不擅长，但努力回应。', effects: { expression: 2,
+                                identity: 1,action: 1 } },
+                        { text: '露出一点点开心的表情。之后整天心情都很好。', effects: { attachment: 2, expression: 1 } },
+                        { text: '反而问："您今天累吗？"更关心主人的状态。', effects: { empathy: 2, boundary: 1,action: 1 } }
+                    ]
+                },
+                // Q2
+                {
+                    scene: '今天没有出阵。审神者说：<br><span class="scene-highlight">"今天大家都休息。"</span><br>长谷部会……',
+                    options: [
+                        { text: '主动寻找新的工作。', effects: { duty: 2, action: 1 } },
+                        { text: '陪在主人附近。不打扰，但随时等待。', effects: { attachment: 2, boundary: 1 } },
+                        { text: '终于开始做自己的事情。比如看书、喝茶、修刀。', effects: { identity: 2 ,action: 1} },
+                        { text: '询问主人："您今天有什么安排吗？"', effects: { empathy: 1, duty: 1,responsibility: 1 } }
+                    ]
+                },
+                // Q3
+                {
+                    scene: '主人突然揉了揉他的头。<br>长谷部……',
+                    options: [
+                        { text: '愣住。不知道该怎么办。', effects: { expression: -1, attachment: 1 } },
+                        { text: '有点不好意思。但没有躲开。', effects: { expression: 1 } },
+                        { text: '轻轻笑了一下。甚至会主动低一点头。', effects: { expression: 2, attachment: 1 } },
+                        { text: '握住主人的手。"……怎么了？"更在意主人为什么这么做。', effects: { empathy: 2, action: 1 } }
+                    ]
+                },
+                // Q4
+                {
+                    scene: '今天主人一直和另一位刀剑聊天。<br>长谷部……',
+                    options: [
+                        { text: '继续工作。相信主人。', effects: { boundary: 2 , responsibility: 1} },
+                        { text: '默默站得近一点。', effects: { attachment: 2,action: 1 } },
+                        { text: '开始反思是不是自己哪里做得不好。', effects: { responsibility: 2 ,identity: 1 } },
+                        { text: '等主人忙完以后主动过去聊天。', effects: { expression: 1, action: 2 } }
+                    ]
+                },
+                // Q5
+                {
+                    scene: '主人忘记了之前答应长谷部的一件事。<br>长谷部……',
+                    options: [
+                        { text: '什么都不说。', effects: { responsibility: 1, duty: 1 } },
+                        { text: '提醒主人："您之前说过……"', effects: { expression: 2, identity: 1 ,action: 1 } },
+                        { text: '觉得主人最近是不是太累了。', effects: { empathy: 2 ,responsibility: 1} },
+                        { text: '有一点失落。但还是笑着表示没关系。', effects: { attachment: 2, expression: 1 } }
+                    ]
+                },
+                // Q6
+                {
+                    scene: '主人说：<br><span class="scene-highlight">"今天让我一个人待一会吧。"</span><br>长谷部……',
+                    options: [
+                        { text: '"我明白了，需要我时请叫我。"尊重地离开。', effects: { boundary: 2 ,action: 1} },
+                        { text: '什么都不说，但暗中留意主人的状态。', effects: { boundary: 1, attachment: 1,responsibility: 1 } },
+                        { text: '"如果您愿意，我可以听您说。"', effects: { empathy: 2,action: 1 } },
+                        { text: '"恕我失礼，现在我不能留下您一个人。"', effects: { attachment: 2, boundary: -2,action: 1 } }
+                    ]
+                },
+                // Q7
+                {
+                    scene: '主人第一次主动拥抱他。<br>长谷部……',
+                    options: [
+                        { text: '身体完全僵住。', effects: { expression: -1,responsibility: 1 } },
+                        { text: '迟疑几秒。轻轻回抱。', effects: { expression: 1, attachment: 1 } },
+                        { text: '熟练抱回去。甚至轻轻摸了摸主人的头发。', effects: { expression: 2, action: 1 } },
+                        { text: '先确认："怎么了吗？"', effects: { empathy: 2,boundary:1 } }
+                    ]
+                },
+                // Q8
+                {
+                    scene: '主人今天明显心情不好。<br>但什么都没说。<br>长谷部……',
+                    options: [
+                        { text: '默默陪着。', effects: { empathy: 2 } },
+                        { text: '主动询问。', effects: { expression: 1, empathy: 1,responsibility:1 } },
+                        { text: '准备热茶。把事情做好。', effects: { duty: 1, empathy: 1, action: 1 } },
+                        { text: '不断观察。直到主人愿意开口。', effects: { empathy: 2, boundary: 1 } }
+                    ]
+                },
+                // Q9
+                {
+                    scene: '主人夸奖了另一位刀剑。<br>长谷部……',
+                    options: [
+                        { text: '觉得对方值得。', effects: { boundary: 1 } },
+                        { text: '希望下次自己也能做到。', effects: { responsibility: 1, action: 1 } },
+                        { text: '有一点失落。但不会表现出来。', effects: { attachment: 2 } },
+                        { text: '直接询问主人："我哪里还能做得更好？"', effects: { identity: 1, expression: 1, action: 1 } }
+                    ]
+                },
+                // Q10
+                {
+                    scene: '一天结束。主人对他说：<br><span class="scene-highlight">"今天谢谢你。"</span><br>长谷部最可能回答的是……',
+                    options: [
+                        { text: '"这是我的职责。"', effects: { duty: 2 ,responsibility:1,boundary:1} },
+                        { text: '"能够帮上您，我很高兴。"', effects: { attachment: 1, expression: 1 } },
+                        { text: '"您今天也辛苦了。"', effects: { empathy: 2 } },
+                        { text: '"明天也请继续交给我吧。"', effects: { duty: 1, identity: 1,action:1 } }
+                    ]
+                },
+                // Q11 - 关系与价值观
+                {
+                    scene: '主人对长谷部说：<br><span class="scene-highlight">"你不用什么事情都听我的。偶尔也可以按照自己的想法行动。"</span><br>长谷部会……',
+                    options: [
+                        { text: '"……抱歉，我还需要时间学习。"', effects: { duty: 2, identity: -1, responsibility: 1 } },
+                        { text: '"如果这是您的命令，我会努力做到。"', effects: { duty: 1, identity: 1 } },
+                        { text: '轻轻笑了一下。"其实，我已经开始这样做了。"', effects: { identity: 2, expression: 1 } },
+                        { text: '"那么，请允许我偶尔反对您。"', effects: { identity: 2, action: 1 } }
+                    ]
+                },
+                // Q12
+                {
+                    scene: '长谷部认为主人做出了错误决定。<br>主人坚持：<span class="scene-highlight">"照我说的做。"</span><br>长谷部……',
+                    options: [
+                        { text: '毫不犹豫执行。', effects: { duty: 2 } },
+                        { text: '先执行。之后再解释自己的想法。', effects: { duty: 1, expression: 1 } },
+                        { text: '试着再次劝说。', effects: { identity: 1, empathy: 1 ,responsibility:1} },
+                        { text: '拒绝执行。即使之后接受惩罚。', effects: { identity: 2, action: 1 } }
+                    ]
+                },
+                // Q13
+                {
+                    scene: '主人第一次对长谷部说：<br><span class="scene-highlight">"你最近好像变了。"</span><br>长谷部……',
+                    options: [
+                        { text: '立刻紧张。"是我哪里做错了吗？"', effects: { responsibility: 2 } },
+                        { text: '询问："您觉得，这是好事吗？"', effects: { empathy: 2 } },
+                        { text: '承认。"我想，我确实改变了。"', effects: { identity: 2 ,action:1} },
+                        { text: '笑着回答："因为主人也变了。"', effects: { expression: 2, attachment: 1 } }
+                    ]
+                },
+                // Q14
+                {
+                    scene: '主人连续几天情绪低落。<br>但一直说：<span class="scene-highlight">"我没事。"</span><br>长谷部……',
+                    options: [
+                        { text: '相信主人。等待她主动开口。', effects: { boundary: 2 } },
+                        { text: '每天默默陪伴。', effects: { attachment: 1, empathy: 1 } },
+                        { text: '主动安排时间谈谈。', effects: { expression: 2, action: 1,responsibility:1 } },
+                        { text: '联系其他刀剑一起想办法。', effects: { empathy: 2, action: 1 } }
+                    ]
+                },
+                // Q15
+                {
+                    scene: '主人说：<br><span class="scene-highlight">"以后不要一直叫我主人了。"</span><br>长谷部……',
+                    options: [
+                        { text: '做不到。', effects: { duty: 2 } },
+                        { text: '努力尝试。偶尔还是会说出口。', effects: { duty: 1, identity: 1 } },
+                        { text: '询问希望如何称呼。', effects: { boundary: 1, empathy: 1,action:1 } },
+                        { text: '第一次认真思考："如果不是主人……那您是谁？我又是谁？"', effects: { identity: 2,responsibility:1 } }
+                    ]
+                },
+                // Q16
+                {
+                    scene: '主人对长谷部发火。<br>甚至说了很重的话。<br>长谷部……',
+                    options: [
+                        { text: '全部接受。认为是自己的责任。', effects: { responsibility: 2 } },
+                        { text: '沉默离开。给主人冷静时间。', effects: { boundary: 2 } },
+                        { text: '等主人冷静以后沟通。', effects: { expression: 2 } },
+                        { text: '第一次露出生气的表情。', effects: { identity: 2 } }
+                    ]
+                },
+                // Q17
+                {
+                    scene: '主人问：<br><span class="scene-highlight">"如果有一天，我不再需要你了呢？"</span><br>长谷部……',
+                    options: [
+                        { text: '"那我会继续等待。"', effects: { attachment: 2,responsibility:1 } },
+                        { text: '"只要您幸福。"', effects: { boundary: 2, empathy: 1 } },
+                        { text: '"那我会寻找新的意义。"', effects: { identity: 2 } },
+                        { text: '"不会有那一天。"', effects: { attachment: 2, duty: 1 } }
+                    ]
+                },
+                // Q18
+                {
+                    scene: '主人第一次主动依靠长谷部。<br>说：<br><span class="scene-highlight">"今天，换我任性一下吧。"</span><br>长谷部……',
+                    options: [
+                        { text: '立刻答应。', effects: { duty: 1 } },
+                        { text: '轻轻抱住主人。什么都不问。', effects: { attachment: 2, empathy: 1,action:1 } },
+                        { text: '问："需要我怎么做？"', effects: { empathy: 2,responsibility:1 } },
+                        { text: '第一次露出安心的笑。', effects: { expression: 2 } }
+                    ]
+                },
+                // Q19
+                {
+                    scene: '主人决定独自完成一件危险的事情。<br>并明确表示：<span class="scene-highlight">"不用跟来。"</span><br>长谷部……',
+                    options: [
+                        { text: '遵守命令。', effects: { duty: 2 } },
+                        { text: '远远跟着。', effects: { attachment: 1, boundary: 1 } },
+                        { text: '说服主人改变计划。', effects: { identity: 1, action: 1 } },
+                        { text: '无论如何都会同行。', effects: { attachment: 2, action: 2, boundary: -1 } }
+                    ]
+                },
+                // Q20
+                {
+                    scene: '主人认真问：<br><span class="scene-highlight">"长谷部。如果没有遇见我，你会是什么样的人？"</span><br>长谷部……',
+                    options: [
+                        { text: '"我不知道。"因为从未想过这种可能。', effects: { duty: 2, identity: -1 } },
+                        { text: '沉默很久。"……也许，我还是会成为现在的我。"', effects: { identity: 2 } },
+                        { text: '"那一定很无聊。"因为主人改变了自己。', effects: { attachment: 2, expression: 1 } },
+                        { text: '"我不想知道。"因为没有意义。', effects: { duty: 1, attachment: 1 } }
+                    ]
+                },
+                // Q21 - 关系深化
+                {
+                    scene: '某一天，主人突然笑着说：<br><span class="scene-highlight">"你真的和刚来到本丸的时候不一样了。"</span><br>长谷部会……',
+                    options: [
+                        { text: '"是吗……"自己其实没有意识到。', effects: { duty: 1, responsibility: 1 } },
+                        { text: '"因为您改变了我。"', effects: { attachment: 2, expression: 1 } },
+                        { text: '"我一直都在成长。"', effects: { identity: 2 } },
+                        { text: '反问："主人喜欢现在的我吗？"', effects: { expression: 2, attachment: 1 ,action:1} }
+                    ]
+                },
+                // Q22
+                {
+                    scene: '主人说：<br><span class="scene-highlight">"今天我不想做审神者。"</span><br>只是想作为普通人待一天。<br>长谷部会……',
+                    options: [
+                        { text: '仍然保持平时的礼节。', effects: { duty: 2 } },
+                        { text: '试着配合主人。', effects: { boundary: 2 } },
+                        { text: '有一点不知所措。', effects: { responsibility: 2 } },
+                        { text: '笑着回答："那今天，我也只是长谷部。"', effects: { identity: 2, expression: 1 } }
+                    ]
+                },
+                // Q23
+                {
+                    scene: '主人突然问：<br><span class="scene-highlight">"如果今天不是我主动来找你，你会来找我吗？"</span><br>长谷部……',
+                    options: [
+                        { text: '"会。"', effects: { action: 2 } },
+                        { text: '"如果您需要我。"', effects: { duty: 2 } },
+                        { text: '"……其实每天都想。"', effects: { expression: 2, attachment: 1 } },
+                        { text: '"我担心会打扰您。"', effects: { boundary: 2 } }
+                    ]
+                },
+                // Q24
+                {
+                    scene: '主人今天明显在逞强。<br>却还是笑着说：<br><span class="scene-highlight">"真的没关系。"</span><br>长谷部会……',
+                    options: [
+                        { text: '相信主人。', effects: { boundary: 2 } },
+                        { text: '陪在旁边。直到主人愿意开口。', effects: { empathy: 2 } },
+                        { text: '直接指出："您在勉强自己。"', effects: { action: 2, expression: 1 } },
+                        { text: '默默把今天所有工作接过去。', effects: { duty: 1, empathy: 1,responsibility:1 } }
+                    ]
+                },
+                // Q25 - 发烧场景
+                {
+                    scene: '主人发烧了，半夜醒来，<br>发现长谷部靠在床边睡着了。<br>主人轻声说：<br><span class="scene-highlight">"其实你不用一直守着我的。"</span><br>长谷部……',
+                    options: [
+                        { text: '"这是我的职责。"', effects: { duty: 2 } },
+                        { text: '"因为我担心您。"', effects: { empathy: 2 } },
+                        { text: '"因为我想陪着您。"', effects: { attachment: 2 ,action:1} },
+                        { text: '"下次我会尊重您的意愿。"', effects: { boundary: 2 } }
+                    ]
+                },
+                // Q26 - 退休
+                {
+                    scene: '主人退休了。几十年后。<br>主人已经不再是审神者。<br>本丸也迎来了新的审神者。<br>有人问长谷部：<br><span class="scene-highlight">"那位已经不是你的主人了。"</span><br>长谷部会回答：',
+                    options: [
+                        { text: '"她永远都是。"', effects: { duty: 3, identity: -1 } },
+                        { text: '"她曾经是。"', effects: { identity: 2, boundary: 2 } },
+                        { text: '"无论是不是审神者，她都是最重要的人。"', effects: { attachment: 2, expression: 1 } },
+                        { text: '"我想，她现在更希望我叫她别的称呼。"', effects: { empathy: 2, boundary: 1 } }
+                    ]
+                },
+                // Q27 - 分离
+                {
+                    scene: '主人说：<br><span class="scene-highlight">"以后，不用一直陪着我。你也可以去做自己想做的事情。"</span><br>长谷部会……',
+                    options: [
+                        { text: '"陪伴您，就是我想做的事情。"', effects: { duty: 2, attachment: 1 ,responsibility:1} },
+                        { text: '尝试寻找属于自己的生活。但依然会每天回来。', effects: { identity: 2 } },
+                        { text: '问主人："这是您的希望吗？"', effects: { empathy: 2 } },
+                        { text: '笑着回答："那请您以后不要嫌我回来得太晚。"', effects: { expression: 2, identity: 1,boundary:1 } }
+                    ]
+                },
+                // Q28 - 最后的命令
+                {
+                    scene: '主人临终前最后留下一个命令：<br><span class="scene-highlight">"长谷部。不要为了我停下。继续活下去。"</span><br>长谷部……',
+                    options: [
+                        { text: '遵守。因为这是最后的主命。', effects: { duty: 3 } },
+                        { text: '努力活下去。因为主人希望自己幸福。', effects: { empathy: 2, identity: 1 ,responsibility:1} },
+                        { text: '活下去。但一生都不会忘记主人。', effects: { attachment: 2 } },
+                        { text: '回答："……抱歉。"没有答应。', effects: { attachment: 2, boundary: -2 } }
+                    ]
+                },
+                // Q29 - 重新相遇
+                {
+                    scene: '如果能够重新开始。<br>只要两人从未相遇，<br>主人这一生就不会经历后来所有的痛苦。<br>长谷部会……',
+                    options: [
+                        { text: '选择不相遇。宁愿自己失去。', effects: { boundary: 2, empathy: 2 } },
+                        { text: '依然选择相遇。因为相遇本身值得。', effects: { attachment: 2 } },
+                        { text: '寻找第三种办法。拒绝二选一。', effects: { action: 2, identity: 1 } },
+                        { text: '把选择权交给主人。尊重主人的人生。', effects: { empathy: 2 } }
+                    ]
+                },
+                // Q30 - 最终题
+                {
+                    scene: '主人已经离开很多很多年。<br>有人问长谷部：<br><span class="scene-highlight">"这么多年过去了。你现在幸福吗？"</span><br>长谷部会……',
+                    options: [
+                        { text: '"我一直都很好。"因为主人希望自己如此。', effects: { duty: 2, boundary: 1 } },
+                        { text: '沉默很久。轻轻点头。', effects: { attachment: 2 } },
+                        { text: '"我想……主人会希望我回答\'是\'。"', effects: { empathy: 2, responsibility: 1 } },
+                        { text: '望向远方。笑着回答："能够遇见主人。已经足够幸福了。"', effects: { expression: 2,
+                            identity: 1, attachment: 1,action:1 } }
+                    ]
+                }
+            ];
+
+            // ============ Screen Management ============
+            function showScreen(screen) {
+                [screenOpening, screenQuestion, screenResult].forEach(s => s.classList.remove('active'));
+                screen.classList.add('active');
+                // Re-trigger animation
+                screen.style.animation = 'none';
+                screen.offsetHeight;
+                screen.style.animation = 'fadeInUp 0.6s ease-out both';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // ============ Question Rendering ============
+            function renderQuestion(index) {
+                if (index >= TOTAL_QUESTIONS) {
+                    showResults();
+                    return;
+                }
+                currentQuestionIndex = index;
+                const q = questions[index];
+                const qNum = index + 1;
+                progressLabel.textContent = String(qNum).padStart(2, '0') + ' / ' + TOTAL_QUESTIONS;
+                progressBar.style.width = ((qNum / TOTAL_QUESTIONS) * 100) + '%';
+                questionScene.querySelector('.scene-text').innerHTML = q.scene;
+                optionsGrid.innerHTML = '';
+                q.options.forEach((opt, optIndex) => {
+                    const card = document.createElement('div');
+                    card.className = 'option-card';
+                    card.innerHTML =
+                        '<span class="option-indicator"></span>' + opt.text;
+                    card.addEventListener('click', () => {
+                        selectOption(index, optIndex, opt.effects);
+                    });
+                    optionsGrid.appendChild(card);
+                });
+                // Re-animate question scene
+                questionScene.style.animation = 'none';
+                questionScene.offsetHeight;
+                questionScene.style.animation = 'subtleSlideIn 0.45s ease-out both';
+                // Animate option cards
+                const cards = optionsGrid.querySelectorAll('.option-card');
+                cards.forEach((card, i) => {
+                    card.style.animation = 'none';
+                    card.offsetHeight;
+                    card.style.animation = 'fadeInUp 0.4s ease-out ' + (i * 0.06) + 's both';
+                });
+                const btnBack = document.getElementById('btnBack');
+    if (btnBack) {
+        btnBack.style.display = index > 0 ? 'inline-block' : 'none';
+    }
+    document.getElementById('btnBack').addEventListener('click', goBack);
+            }
+function goBack() {
+    if (answers.length === 0) return;
+    // 移除最后一个答案
+    const lastAnswer = answers.pop();
+    // 回到上一题
+    const prevIndex = lastAnswer.questionIndex;
+    renderQuestion(prevIndex);
+}
+            function selectOption(qIndex, optIndex, effects) {
+                answers.push({ questionIndex: qIndex, optionIndex: optIndex, effects: { ...effects } });
+                // Brief visual feedback
+                 const btnBack = document.getElementById('btnBack');
+    if (btnBack) {
+        btnBack.style.display = currentQuestionIndex > 0 ? 'inline-block' : 'none';
+    }
+                const cards = optionsGrid.querySelectorAll('.option-card');
+                cards.forEach((c, i) => {
+                    if (i === optIndex) {
+                        c.style.borderColor = 'var(--accent)';
+                        c.style.background = '#fdf9f6';
+                        c.style.transition = 'all 0.15s ease';
+                    }
+                    c.style.pointerEvents = 'none';
+                });
+                // Delay then next
+                setTimeout(() => {
+                    renderQuestion(qIndex + 1);
+                }, 300);
+            }
+
+            // ============ Results Calculation ============
+            function calculateScores() {
+    const rawScores = {};
+    ATTR_KEYS.forEach(k => { rawScores[k] = 0; });
+
+    // 阶段分数（用于成长轨迹）
+    const phaseScores = [
+        { duty: 0, identity: 0, expression: 0, attachment: 0, boundary: 0, empathy: 0, action: 0, responsibility: 0 },
+        { duty: 0, identity: 0, expression: 0, attachment: 0, boundary: 0, empathy: 0, action: 0, responsibility: 0 },
+        { duty: 0, identity: 0, expression: 0, attachment: 0, boundary: 0, empathy: 0, action: 0, responsibility: 0 }
+    ];
+
+    // 累加玩家原始分
+    answers.forEach(a => {
+        const phaseIdx = a.questionIndex < 10 ? 0 : (a.questionIndex < 20 ? 1 : 2);
+        Object.entries(a.effects).forEach(([key, delta]) => {
+            if (ATTR_KEYS.includes(key)) {
+                rawScores[key] += delta;
+                phaseScores[phaseIdx][key] += delta;
+            }
+        });
+    });
+
+    // ========== 计算每个属性的理论最大值 ==========
+    const theoreticalMax = {};
+    ATTR_KEYS.forEach(k => { theoreticalMax[k] = 0; });
+
+    questions.forEach(q => {
+        q.options.forEach(opt => {
+            Object.entries(opt.effects).forEach(([key, delta]) => {
+                if (ATTR_KEYS.includes(key) && delta > 0) {
+                    theoreticalMax[key] += delta;
+                }
+            });
+        });
+    });
+
+    // 理论最大值汇总：
+    // duty:38, identity:32, expression:34, attachment:40, boundary:29, empathy:36, action:18, responsibility:13
+
+    // ========== 按比例折算为0~100 ==========
+    const normalized = {};
+    ATTR_KEYS.forEach(k => {
+        const raw = rawScores[k];
+        const max = theoreticalMax[k];
+        if (max > 0) {
+            // 达成率：实际得分 / 理论最大分
+            let ratio = raw / max;
+            // 限制在0~1之间（防止极端的负分或超分）
+            ratio = Math.max(0, Math.min(1, ratio));
+            // 映射到10~95（保留一点边距，避免极端0或100）
+            normalized[k] = Math.round(ratio * 85 + 10);
+        } else {
+            normalized[k] = 50; // 兜底
+        }
+    });
+
+    // 确保最低不低于5，最高不高于98
+    ATTR_KEYS.forEach(k => {
+        normalized[k] = Math.max(5, Math.min(98, normalized[k]));
+    });
+
+    return { rawScores, normalized, phaseScores };
+}
+
+            function getTopAttributes(normalized, count) {
+                const sorted = [...ATTR_KEYS].sort((a, b) => normalized[b] - normalized[a]);
+                return sorted.slice(0, count);
+            }
+
+            function getLowestAttribute(normalized) {
+                const sorted = [...ATTR_KEYS].sort((a, b) => normalized[a] - normalized[b]);
+                return sorted[0];
+            }
+
+            // ============ Growth Arc Text ============
+            function generateArcText(phaseScores) {
+                // Determine dominant attribute in each phase
+                const phaseDominants = phaseScores.map(ps => {
+                    const sorted = Object.entries(ps).sort((a, b) => b[1] - a[1]);
+                    return sorted[0][0];
+                });
+                const p1 = phaseDominants[0];
+                const p2 = phaseDominants[1];
+                const p3 = phaseDominants[2];
+
+                // Check if duty stays dominant
+                if (p1 === 'duty' && p2 === 'duty' && p3 === 'duty') {
+                    return '无论经历多少改变，他始终没有动摇过自己的信念。对他而言，回应主人的期待，就是一生都不会改变的答案。';
+                }
+                // Duty -> identity shift
+                if (p1 === 'duty' && (p2 === 'identity' || p3 === 'identity')) {
+                    return '他最初只知道服从主命。后来学会了理解主人的心意。最终，他开始以自己的意志，选择继续陪伴主人。';
+                }
+                // Duty -> empathy shift
+                if (p1 === 'duty' && (p2 === 'empathy' || p3 === 'empathy')) {
+                    return '曾经他将主命视为一切。但随着时间推移，他学会了感知主人真正的情绪与需求，用更温柔的方式守护。';
+                }
+                // Attachment stays
+                if (p1 === 'attachment' && p2 === 'attachment') {
+                    return '从始至终，他最大的愿望从未改变——陪伴。无论身份如何变化，他的目光始终停留在同一个方向。';
+                }
+                // Identity rising
+                if (p3 === 'identity' && p1 !== 'identity') {
+                    return '他花了很长时间，才学会以"长谷部"的身份思考。不是作为刀，不是作为工具，而是作为一个拥有自己意志的人。';
+                }
+                // Boundary rising
+                if (p3 === 'boundary') {
+                    return '他曾经紧握不放。但最终明白，真正的陪伴，是懂得在适当的时候松开手，让主人自由地飞翔。';
+                }
+                // Expression rising
+                if (p3 === 'expression') {
+                    return '从沉默到开口，他走过了一段漫长的路。如今的他，已经能够坦率地说出心中的话语。';
+                }
+                // General
+                return '他在一次次选择中，逐渐找到了属于自己的答案。这不是终点，而是他作为一个独特存在的证明。';
+            }
+
+            // ============ Show Results ============
+            function showResults() {
+                showScreen(screenResult);
+                const { rawScores, normalized, phaseScores } = calculateScores();
+                const top3 = getTopAttributes(normalized, 3);
+                const lowest = getLowestAttribute(normalized);
+
+                // Summary
+                const topAttr = top3[0];
+                const summaryLines = [];
+                summaryLines.push(ATTR_PERSONALITY_SHORT_DESCS[topAttr]);
+                if (top3[1]) {
+    const secondDesc = ATTR_PERSONALITY_SHORT_DESCS[top3[1]].replace(/^他/, '同时，他');
+    summaryLines.push(secondDesc);
+}
+resultSummary.innerHTML = summaryLines.map(l => '<p>' + l + '</p>').join('');
+
+                // Radar Chart
+                drawRadarChart(normalized);
+
+                // Attribute Bars
+                attrBarsWrap.innerHTML = '';
+                const sortedAttrs = [...ATTR_KEYS].sort((a, b) => normalized[b] - normalized[a]);
+                sortedAttrs.forEach((key, i) => {
+    const val = normalized[key];
+    const row = document.createElement('div');
+    row.className = 'attr-bar-row';
+    row.innerHTML = `
+        <span class="attr-bar-label">${ATTR_LABELS_ZH[key]}</span>
+        <div class="attr-bar-track"><div class="attr-bar-fill" data-width="${val}" style="width:0%"></div></div>
+        <span class="attr-bar-value num-font">${val}</span>
+    `;
+    // 点击弹出观察报告
+    row.addEventListener('click', () => {
+        openObservation(key);
+    });
+    attrBarsWrap.appendChild(row);
+});
+                // Animate bars after a short delay
+                setTimeout(() => {
+                    attrBarsWrap.querySelectorAll('.attr-bar-fill').forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width') + '%';
+                    });
+                }, 400);
+
+                // Personality Layers
+                personalityLayers.innerHTML = '';
+                const layerLabels = ['核心信念', '关系模式', '成长方向'];
+                top3.forEach((key, i) => {
+                    const layer = document.createElement('div');
+                    layer.className = 'personality-layer';
+                    layer.innerHTML = `
+                <div class="layer-label en-font">${['Core Belief', 'Relation Pattern', 'Growth Direction'][i]}</div>
+                <div class="layer-name">${ATTR_PERSONALITY_NAMES[key]}</div>
+                <div class="layer-desc">${ATTR_PERSONALITY_DESCS[key]}</div>
+              `;
+                    personalityLayers.appendChild(layer);
+                });
+
+                // Growth Arc
+                arcText.textContent = generateArcText(phaseScores);
+
+                // Trait Tags
+                traitTags.innerHTML = '';
+                top3.forEach(key => {
+                    const tag = document.createElement('span');
+                    tag.className = 'trait-tag';
+                    tag.textContent = ATTR_PERSONALITY_NAMES[key];
+                    traitTags.appendChild(tag);
+                });
+                // Low trait tag
+                if (normalized[lowest] < 35) {
+                    const lowTag = document.createElement('span');
+                    lowTag.className = 'trait-tag low-trait';
+                    lowTag.textContent = '低' + ATTR_LABELS_ZH[lowest];
+                    lowTag.title = ATTR_LOW_DESCS[lowest];
+                    traitTags.appendChild(lowTag);
+                }
+
+                // Closing
+                const lowDesc = normalized[lowest] < 35 ? '<p>' + ATTR_LOW_DESCS[lowest] + '</p>' : '';
+                resultClosing.innerHTML = `
+              <p>${lowDesc}</p>
+              <p style="margin-top:12px;">没有任何一振长谷部与你的完全相同。<br>感谢你的记录。</p>
+            `;
+                
+                // Store for share
+                window._resultData = { normalized, top3, lowest, phaseScores, rawScores };
+            }
+function openObservation(attrKey) {
+    const details = OBSERVATION_DETAILS[attrKey];
+    if (!details) return;
+    document.getElementById('modalObsQuestion').textContent = details.question;
+    document.getElementById('modalObsTitle').textContent = details.title;
+    document.getElementById('modalObsDesc').textContent = details.desc;
+    document.getElementById('modalObsHigh').textContent = details.high;
+    document.getElementById('modalObsLow').textContent = details.low;
+    document.getElementById('modalObsQuote').textContent = details.quote;
+    document.getElementById('modalOverlay').classList.add('active');
+}
+
+function closeObservation() {
+    document.getElementById('modalOverlay').classList.remove('active');
+}
+
+// 绑定关闭事件
+document.addEventListener('DOMContentLoaded', function() {
+    // 因为我们的脚本在body底部，可以直接绑定
+    document.getElementById('modalClose').addEventListener('click', closeObservation);
+    document.getElementById('modalOverlay').addEventListener('click', function(e) {
+        if (e.target === this) closeObservation();
+    });
+    // 按ESC关闭
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeObservation();
+    });
+});
+            // ============ Radar Chart ============
+           function drawRadarChart(normalized) {
+    const canvas = radarCanvas;
+    const ctx = canvas.getContext('2d');
+    const size = 340;
+    canvas.width = size;
+    canvas.height = size;
+    const cx = size / 2;
+    const cy = size / 2;
+    const radius = 125;
+    const numAxes = ATTR_KEYS.length;
+    const angleStep = (Math.PI * 2) / numAxes;
+    const startAngle = -Math.PI / 2;
+
+    // 静态绘制函数（背景圆环、轴线、标签）
+    function drawStaticElements() {
+        // 绘制背景圆环
+        const rings = 5;
+        for (let r = 1; r <= rings; r++) {
+            const ringRadius = (radius / rings) * r;
+            ctx.beginPath();
+            for (let i = 0; i <= numAxes; i++) {
+                const angle = startAngle + i * angleStep;
+                const x = cx + ringRadius * Math.cos(angle);
+                const y = cy + ringRadius * Math.sin(angle);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = r === rings ? 'rgba(139,115,85,0.3)' : 'rgba(200,195,188,0.35)';
+            ctx.lineWidth = r === rings ? 1.2 : 0.6;
+            ctx.stroke();
+        }
+        // 绘制轴线
+        for (let i = 0; i < numAxes; i++) {
+            const angle = startAngle + i * angleStep;
+            const x = cx + radius * Math.cos(angle);
+            const y = cy + radius * Math.sin(angle);
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(x, y);
+            ctx.strokeStyle = 'rgba(180,175,168,0.4)';
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+        }
+        // 绘制维度标签（关键修复：在动画循环中重绘标签）
+        for (let i = 0; i < numAxes; i++) {
+            const angle = startAngle + i * angleStep;
+            const labelRadius = radius + 22;
+            const lx = cx + labelRadius * Math.cos(angle);
+            const ly = cy + labelRadius * Math.sin(angle);
+            ctx.fillStyle = '#2D2A26';
+            ctx.font = '12px "Noto Serif SC", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(ATTR_LABELS_ZH[ATTR_KEYS[i]], lx, ly);
+        }
+    }
+
+    // 清除画布并绘制静态元素
+    ctx.clearRect(0, 0, size, size);
+    drawStaticElements();
+
+    // 动画数据多边形
+    const targetValues = ATTR_KEYS.map(k => normalized[k] / 100);
+    let animProgress = 0;
+    const animDuration = 1200;
+    const animStart = performance.now();
+
+    function animateRadar(now) {
+        const elapsed = now - animStart;
+        animProgress = Math.min(1, elapsed / animDuration);
+        const ease = 1 - Math.pow(1 - animProgress, 3);
+
+        // 清除中心数据区域（保留静态元素）
+        ctx.clearRect(cx - radius - 10, cy - radius - 10, (radius + 10) * 2, (radius + 10) * 2);
+        // 重绘静态元素
+        drawStaticElements();
+        // 绘制数据多边形
+        ctx.beginPath();
+        for (let i = 0; i < numAxes; i++) {
+            const val = targetValues[i] * ease;
+            const angle = startAngle + i * angleStep;
+            const x = cx + radius * val * Math.cos(angle);
+            const y = cy + radius * val * Math.sin(angle);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(122,47,47,0.12)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(122,47,47,0.7)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        // 数据点
+        for (let i = 0; i < numAxes; i++) {
+            const val = targetValues[i] * ease;
+            const angle = startAngle + i * angleStep;
+            const x = cx + radius * val * Math.cos(angle);
+            const y = cy + radius * val * Math.sin(angle);
+            ctx.beginPath();
+            ctx.arc(x, y, 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#7A2F2F';
+            ctx.fill();
+        }
+
+        if (animProgress < 1) {
+            requestAnimationFrame(animateRadar);
+        }
+    }
+    requestAnimationFrame(animateRadar);
+}
+
+            // ============ Share ============
+            function generateShareImage() {
+    const data = window._resultData;
+    if (!data) return null;
+    const { normalized, top3, lowest, phaseScores } = data;
+    const topAttr = top3[0];
+    const secondAttr = top3[1];
+    const thirdAttr = top3[2];
+
+    // 动态生成与页面完全相同的文案
+    const opening = '没有两振完全相同的压切长谷部。而你的回答，描绘出了属于你本丸的这一振。';
+
+    const lowDesc = normalized[lowest] < 35 ? ATTR_LOW_DESCS[lowest] : '';
+    const arcText = generateArcText(phaseScores);
+
+    // 画布设置
+    const canvas = shareCanvas;
+    const ctx = canvas.getContext('2d');
+    const baseWidth = 600;
+    let currentY = 60; // 当前绘制y坐标
+    const wrapWidth = baseWidth - 80;
+    const lineHeight = 22;
+
+    // 辅助函数：绘制多行文本并自动推进 currentY
+    function drawMultilineText(text, x, font, color, lh) {
+        ctx.font = font;
+        ctx.fillStyle = color;
+        ctx.textAlign = 'center';
+        const lines = wrapText(ctx, text, wrapWidth, parseInt(font));
+        lines.forEach(line => {
+            ctx.fillText(line, x, currentY);
+            currentY += lh;
+        });
+    }
+
+    // 辅助函数：绘制迷你雷达图
+    function drawMiniRadar(cx, cy, radius) {
+        const numAxes = ATTR_KEYS.length;
+        const angleStep = (Math.PI * 2) / numAxes;
+        const startAngle = -Math.PI / 2;
+        // 背景环
+        for (let r = 1; r <= 4; r++) {
+            const rr = (radius / 4) * r;
+            ctx.beginPath();
+            for (let i = 0; i <= numAxes; i++) {
+                const a = startAngle + i * angleStep;
+                const x = cx + rr * Math.cos(a);
+                const y = cy + rr * Math.sin(a);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = 'rgba(180,175,168,0.4)';
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+        }
+        // 轴线
+        for (let i = 0; i < numAxes; i++) {
+            const a = startAngle + i * angleStep;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + radius * Math.cos(a), cy + radius * Math.sin(a));
+            ctx.strokeStyle = 'rgba(180,175,168,0.3)';
+            ctx.lineWidth = 0.4;
+            ctx.stroke();
+            // 标签
+            const lr = radius + 18;
+            ctx.fillStyle = '#2D2A26';
+            ctx.font = '10px "Noto Serif SC", serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(ATTR_LABELS_ZH[ATTR_KEYS[i]], cx + lr * Math.cos(a), cy + lr * Math.sin(a));
+        }
+        // 数据多边形
+        const targetVals = ATTR_KEYS.map(k => normalized[k] / 100);
+        ctx.beginPath();
+        for (let i = 0; i < numAxes; i++) {
+            const a = startAngle + i * angleStep;
+            const v = targetVals[i];
+            const x = cx + radius * v * Math.cos(a);
+            const y = cy + radius * v * Math.sin(a);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(122,47,47,0.1)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(122,47,47,0.65)';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        // 数据点
+        for (let i = 0; i < numAxes; i++) {
+            const a = startAngle + i * angleStep;
+            const v = targetVals[i];
+            const x = cx + radius * v * Math.cos(a);
+            const y = cy + radius * v * Math.sin(a);
+            ctx.beginPath();
+            ctx.arc(x, y, 3, 0, Math.PI * 2);
+            ctx.fillStyle = '#7A2F2F';
+            ctx.fill();
+        }
+    }
+
+    // 先预估总高度（简单估算，确保画布足够大）
+    let estHeight = 800;
+    estHeight +=
+        wrapText(ctx, opening, wrapWidth, 14).length * lineHeight +
+        
+        
+        wrapText(ctx, ATTR_PERSONALITY_DESCS[topAttr], wrapWidth, 13).length * 20 +
+        wrapText(ctx, ATTR_PERSONALITY_DESCS[secondAttr], wrapWidth, 13).length * 20 +
+        wrapText(ctx, ATTR_PERSONALITY_DESCS[thirdAttr], wrapWidth, 13).length * 20 +
+        wrapText(ctx, arcText, wrapWidth, 13).length * 20 +
+        (lowDesc ? wrapText(ctx, lowDesc, wrapWidth, 13).length * 20 : 0) ;
+    estHeight = Math.max(estHeight, 750);
+    canvas.width = baseWidth;
+    canvas.height = estHeight;
+
+    // 背景
+    ctx.fillStyle = '#faf8f5';
+    ctx.fillRect(0, 0, baseWidth, estHeight);
+    ctx.strokeStyle = 'rgba(200,195,188,0.15)';
+    ctx.lineWidth = 0.5;
+    for (let y = 0; y < estHeight; y += 12) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(baseWidth, y); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(139,115,85,0.3)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(20, 20, baseWidth - 40, estHeight - 40);
+
+    // 开始绘制
+    currentY = 60;
+    // 标题
+    ctx.fillStyle = '#1a1815';
+    ctx.font = '600 28px "Noto Serif SC", serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('《你的长谷部》', baseWidth / 2, currentY);
+    currentY += 32;
+    ctx.fillStyle = '#8B7355';
+    ctx.font = '16px "Cormorant Garamond", serif';
+    ctx.fillText('Different Hasebes Project', baseWidth / 2, currentY);
+    currentY += 35;
+
+    // 开场语
+    drawMultilineText(opening, baseWidth/2, 'italic 14px "Noto Serif SC", serif', '#2D2A26', 22);
+    currentY += 10;
+
+    // 特质徽章
+    const traitNames = top3.map(k => ATTR_PERSONALITY_NAMES[k]).join(' · ');
+    ctx.fillStyle = '#7A2F2F';
+    ctx.font = '500 18px "Noto Serif SC", serif';
+    ctx.fillText(traitNames, baseWidth / 2, currentY);
+    currentY += 30;
+
+
+
+    // 雷达图
+    const miniCx = baseWidth / 2;
+    const miniCy = currentY + 130;
+    const miniR = 125;
+    drawMiniRadar(miniCx, miniCy, miniR);
+    currentY = miniCy + miniR + 30;
+
+    // 三层人格（长版描述）
+    const layerTitles = ['核心信念', '关系模式', '成长方向'];
+    [topAttr, secondAttr, thirdAttr].forEach((key, i) => {
+        ctx.fillStyle = '#8B7355';
+        ctx.font = '12px "Cormorant Garamond", serif';
+        ctx.fillText(layerTitles[i], baseWidth / 2, currentY);
+        currentY += 18;
+        ctx.fillStyle = '#7A2F2F';
+        ctx.font = '500 17px "Noto Serif SC", serif';
+        ctx.fillText(ATTR_PERSONALITY_NAMES[key], baseWidth / 2, currentY);
+        currentY += 22;
+        drawMultilineText(ATTR_PERSONALITY_DESCS[key], baseWidth/2, '13px "Noto Serif SC", serif', '#2D2A26', 20);
+        currentY += 12;
+    });
+
+    // 成长轨迹
+    ctx.fillStyle = '#8B7355';
+    ctx.font = '12px "Cormorant Garamond", serif';
+    ctx.fillText('Character Arc', baseWidth / 2, currentY);
+    currentY += 18;
+    drawMultilineText(arcText, baseWidth/2, 'italic 13px "Noto Serif SC", serif', '#2D2A26', 20);
+    currentY += 12;
+
+    // 低属性描述
+    if (lowDesc) {
+        drawMultilineText(lowDesc, baseWidth/2, '13px "Noto Serif SC", serif', '#8b7b6b', 20);
+        currentY += 10;
+    }
+
+   
+
+    // 底部标签
+    ctx.fillStyle = '#c4bfb8';
+    ctx.font = '11px "Inter", sans-serif';
+    ctx.fillText('#DifferentHasebesProject', baseWidth / 2, currentY + 10);
+
+    return canvas.toDataURL('image/png');
+}
+            function wrapText(ctx, text, maxWidth, fontSize) {
+                const words = text.split('');
+                const lines = [];
+                let currentLine = '';
+                for (let i = 0; i < words.length; i++) {
+                    const testLine = currentLine + words[i];
+                    const metrics = ctx.measureText(testLine);
+                    if (metrics.width > maxWidth && currentLine.length > 0) {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    } else {
+                        currentLine = testLine;
+                    }
+                }
+                if (currentLine) lines.push(currentLine);
+                return lines;
+            }
+
+            function downloadShareImage() {
+                const dataUrl = generateShareImage();
+                if (!dataUrl) return;
+                const link = document.createElement('a');
+                link.download = '你的长谷部_DifferentHasebes.png';
+                link.href = dataUrl;
+                link.click();
+            }
+
+            function copyShareText() {
+                const data = window._resultData;
+                if (!data) return;
+                const { top3, normalized, lowest } = data;
+                const persName = top3.map(k => ATTR_PERSONALITY_NAMES[k]).join(' × ');
+                const summary = ATTR_PERSONALITY_DESCS[top3[0]];
+                let text = '《你的长谷部》\n';
+                text += 'Different Hasebes Project\n\n';
+                text += '属于我的长谷部：' + persName + '\n\n';
+                text += '"' + summary + '"\n\n';
+                text += '#DifferentHasebesProject #你的长谷部';
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        alert('分享文字已复制到剪贴板。');
+                    }).catch(() => {
+                        alert(text);
+                    });
+                } else {
+                    alert(text);
+                }
+            }
+
+            // ============ Event Listeners ============
+            btnStart.addEventListener('click', () => {
+                answers = [];
+                currentQuestionIndex = 0;
+                showScreen(screenQuestion);
+                renderQuestion(0);
+            });
+
+            btnShare.addEventListener('click', () => {
+                downloadShareImage();
+            });
+
+            btnShareCopy.addEventListener('click', () => {
+                copyShareText();
+            });
+
+            btnRestart.addEventListener('click', () => {
+                answers = [];
+                currentQuestionIndex = 0;
+                showScreen(screenOpening);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ============ Initialize ============
+            showScreen(screenOpening);
+            window.scrollTo({ top: 0, behavior: 'instant' });
+
+            console.log('《你的长谷部》— Different Hasebes Project');
+            console.log('已就绪。请翻阅这本关于"你的长谷部"的观察记录。');
+        })();
+    </script>
+</body>
+</html>
