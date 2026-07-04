@@ -1057,12 +1057,12 @@ const OBSERVATION_DETAILS = {
                 },
                 // Q8
                 {
-                    scene: '主人今天明显心情不好。<br>但什么都没说。<br>长谷部……',
+                    scene: '看到长谷部连续工作了很长时间，主人说：<br><span class="scene-highlight">"这些剩下的交给我，你今天去休息吧。"</span><br>长谷部会……',
                     options: [
-                        { text: '默默陪着。', effects: { empathy: 2 } },
-                        { text: '主动询问。', effects: { expression: 1, empathy: 1,responsibility:1 } },
-                        { text: '准备热茶。把事情做好。', effects: { duty: 1, empathy: 1, action: 1 } },
-                        { text: '不断观察。直到主人愿意开口。', effects: { empathy: 2, boundary: 1 } }
+                        { text: '"这是我的职责，请让我完成。"', effects: { duty: 2, responsibility: 1 } },
+                        { text: '稍微犹豫，最终听从主人的话。', effects: { boundary: 2, empathy: 1 } },
+                        { text: '"如果允许的话，我们一起做完再去休息，可以吗？"', effects: { expression: 2, attachment: 1 } },
+                        { text: '"……是我哪里做得不好吗？"', effects: { responsibility: 2, empathy: 1 } }
                     ]
                 },
                 // Q9
@@ -1187,12 +1187,12 @@ const OBSERVATION_DETAILS = {
                 },
                 // Q21 - 关系深化
                 {
-                    scene: '某一天，主人突然笑着说：<br><span class="scene-highlight">"你真的和刚来到本丸的时候不一样了。"</span><br>长谷部会……',
+                    scene: '本丸的同僚私下对长谷部说：<br><span class="scene-highlight">"你最近变得温和了许多，是因为审神者吗？"</span><br>长谷部会……',
                     options: [
-                        { text: '"是吗……"自己其实没有意识到。', effects: { duty: 1, responsibility: 1 } },
-                        { text: '"因为您改变了我。"', effects: { attachment: 2, expression: 1 } },
-                        { text: '"我一直都在成长。"', effects: { identity: 2 } },
-                        { text: '反问："主人喜欢现在的我吗？"', effects: { expression: 2, attachment: 1 ,action:1} }
+                        { text: '"这与你无关。"', effects: {  boundary: 2, duty: 1 } },
+                        { text: '"……是吗。我不觉得。"', effects: { responsibility: 2, expression: -1 } },
+                        { text: '"因为主人吗……也许吧。"', effects: {  attachment: 2, identity: 1, action: 1 } },
+                        { text: '"如果有变好的话，那一定是主教导有方。"', effects: { duty: 1, empathy: 1, responsibility: 1} }
                     ]
                 },
                 // Q22
